@@ -1,3 +1,11 @@
+/* verilator lint_off GENUNNAMED */
+/* verilator lint_off VARHIDDEN */
+/* verilator lint_off WIDTHEXPAND */
+/* verilator lint_off WIDTHTRUNC */
+/* verilator lint_off UNUSEDSIGNAL */
+/* verilator lint_off MULTITOP */
+/* verilator lint_off UNUSEDGENVAR */
+
 /////////////////////////////////////////////////////////////////////
 //   ,------.                    ,--.                ,--.          //
 //   |  .--. ' ,---.  ,--,--.    |  |    ,---. ,---. `--' ,---.    //

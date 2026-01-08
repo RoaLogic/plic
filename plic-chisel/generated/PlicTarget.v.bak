@@ -1,0 +1,26 @@
+module PlicTarget(
+  input        clock,
+  input        reset,
+  input  [3:0] io_id_i_0,
+  input  [3:0] io_id_i_1,
+  input  [3:0] io_id_i_2,
+  input  [3:0] io_id_i_3,
+  input  [3:0] io_id_i_4,
+  input  [3:0] io_id_i_5,
+  input  [3:0] io_id_i_6,
+  input  [3:0] io_id_i_7,
+  input  [2:0] io_priority_i_0,
+  input  [2:0] io_priority_i_1,
+  input  [2:0] io_priority_i_2,
+  input  [2:0] io_priority_i_3,
+  input  [2:0] io_priority_i_4,
+  input  [2:0] io_priority_i_5,
+  input  [2:0] io_priority_i_6,
+  input  [2:0] io_priority_i_7,
+  input  [2:0] io_threshold_i,
+  output       io_ireq_o,
+  output [3:0] io_id_o
+);
+  assign io_ireq_o = io_priority_i_7 > io_threshold_i; // @[PlicTarget.scala 30:19]
+  assign io_id_o = io_id_i_7; // @[PlicTarget.scala 31:11]
+endmodule

@@ -1,0 +1,127 @@
+module PlicGateway(
+  input   clock,
+  input   reset,
+  input   io_src,
+  input   io_edge_lvl,
+  output  io_ip,
+  input   io_claim,
+  input   io_complete
+);
+`ifdef RANDOMIZE_REG_INIT
+  reg [31:0] _RAND_0;
+  reg [31:0] _RAND_1;
+  reg [31:0] _RAND_2;
+  reg [31:0] _RAND_3;
+  reg [31:0] _RAND_4;
+`endif // RANDOMIZE_REG_INIT
+  reg  src_dly; // @[PlicGateway.scala 18:24]
+  reg  src_edge; // @[PlicGateway.scala 19:25]
+  reg [4:0] pending_cnt; // @[PlicGateway.scala 21:28]
+  reg  decr_pending; // @[PlicGateway.scala 23:29]
+  reg [1:0] ip_state; // @[PlicGateway.scala 26:25]
+  wire [4:0] _nxt_pending_cnt_T_1 = pending_cnt - 5'h1; // @[PlicGateway.scala 34:62]
+  wire [4:0] _GEN_0 = pending_cnt > 5'h0 ? _nxt_pending_cnt_T_1 : pending_cnt; // @[PlicGateway.scala 34:{29,47} 35:34]
+  wire [4:0] _nxt_pending_cnt_T_3 = pending_cnt + 5'h1; // @[PlicGateway.scala 37:76]
+  wire [4:0] _GEN_1 = pending_cnt < 5'h10 ? _nxt_pending_cnt_T_3 : pending_cnt; // @[PlicGateway.scala 37:{43,61} 38:34]
+  wire [4:0] _GEN_2 = ~decr_pending & src_edge ? _GEN_1 : pending_cnt; // @[PlicGateway.scala 36:42 40:21]
+  wire [4:0] nxt_pending_cnt = decr_pending & ~src_edge ? _GEN_0 : _GEN_2; // @[PlicGateway.scala 33:35]
+  wire  _T_6 = ~io_edge_lvl; // @[PlicGateway.scala 43:8]
+  wire  _T_12 = io_edge_lvl & nxt_pending_cnt != 5'h0 | _T_6 & io_src; // @[PlicGateway.scala 53:55]
+  wire [1:0] _GEN_8 = io_complete ? 2'h0 : ip_state; // @[PlicGateway.scala 26:25 62:{25,36}]
+  wire  _GEN_12 = 2'h0 == ip_state & _T_12; // @[PlicGateway.scala 50:16 51:20]
+  assign io_ip = ip_state == 2'h1; // @[PlicGateway.scala 66:21]
+  always @(posedge clock) begin
+    if (reset) begin // @[PlicGateway.scala 18:24]
+      src_dly <= 1'h0; // @[PlicGateway.scala 18:24]
+    end else begin
+      src_dly <= io_src; // @[PlicGateway.scala 29:11]
+    end
+    if (reset) begin // @[PlicGateway.scala 19:25]
+      src_edge <= 1'h0; // @[PlicGateway.scala 19:25]
+    end else begin
+      src_edge <= io_src & ~src_dly; // @[PlicGateway.scala 30:12]
+    end
+    if (reset) begin // @[PlicGateway.scala 21:28]
+      pending_cnt <= 5'h0; // @[PlicGateway.scala 21:28]
+    end else if (~io_edge_lvl) begin // @[PlicGateway.scala 43:22]
+      pending_cnt <= 5'h0; // @[PlicGateway.scala 44:17]
+    end else if (decr_pending & ~src_edge) begin // @[PlicGateway.scala 33:35]
+      if (pending_cnt > 5'h0) begin // @[PlicGateway.scala 34:29]
+        pending_cnt <= _nxt_pending_cnt_T_1; // @[PlicGateway.scala 34:47]
+      end
+    end else if (~decr_pending & src_edge) begin // @[PlicGateway.scala 36:42]
+      pending_cnt <= _GEN_1;
+    end
+    if (reset) begin // @[PlicGateway.scala 23:29]
+      decr_pending <= 1'h0; // @[PlicGateway.scala 23:29]
+    end else begin
+      decr_pending <= _GEN_12;
+    end
+    if (reset) begin // @[PlicGateway.scala 26:25]
+      ip_state <= 2'h0; // @[PlicGateway.scala 26:25]
+    end else if (2'h0 == ip_state) begin // @[PlicGateway.scala 51:20]
+      if (io_edge_lvl & nxt_pending_cnt != 5'h0 | _T_6 & io_src) begin // @[PlicGateway.scala 53:84]
+        ip_state <= 2'h1; // @[PlicGateway.scala 54:18]
+      end
+    end else if (2'h1 == ip_state) begin // @[PlicGateway.scala 51:20]
+      if (io_claim) begin // @[PlicGateway.scala 59:22]
+        ip_state <= 2'h2; // @[PlicGateway.scala 59:33]
+      end
+    end else if (2'h2 == ip_state) begin // @[PlicGateway.scala 51:20]
+      ip_state <= _GEN_8;
+    end
+  end
+// Register and memory initialization
+`ifdef RANDOMIZE_GARBAGE_ASSIGN
+`define RANDOMIZE
+`endif
+`ifdef RANDOMIZE_INVALID_ASSIGN
+`define RANDOMIZE
+`endif
+`ifdef RANDOMIZE_REG_INIT
+`define RANDOMIZE
+`endif
+`ifdef RANDOMIZE_MEM_INIT
+`define RANDOMIZE
+`endif
+`ifndef RANDOM
+`define RANDOM $random
+`endif
+`ifdef RANDOMIZE_MEM_INIT
+  integer initvar;
+`endif
+`ifndef SYNTHESIS
+`ifdef FIRRTL_BEFORE_INITIAL
+`FIRRTL_BEFORE_INITIAL
+`endif
+initial begin
+  `ifdef RANDOMIZE
+    `ifdef INIT_RANDOM
+      `INIT_RANDOM
+    `endif
+    `ifndef VERILATOR
+      `ifdef RANDOMIZE_DELAY
+        #`RANDOMIZE_DELAY begin end
+      `else
+        #0.002 begin end
+      `endif
+    `endif
+`ifdef RANDOMIZE_REG_INIT
+  _RAND_0 = {1{`RANDOM}};
+  src_dly = _RAND_0[0:0];
+  _RAND_1 = {1{`RANDOM}};
+  src_edge = _RAND_1[0:0];
+  _RAND_2 = {1{`RANDOM}};
+  pending_cnt = _RAND_2[4:0];
+  _RAND_3 = {1{`RANDOM}};
+  decr_pending = _RAND_3[0:0];
+  _RAND_4 = {1{`RANDOM}};
+  ip_state = _RAND_4[1:0];
+`endif // RANDOMIZE_REG_INIT
+  `endif // RANDOMIZE
+end // initial
+`ifdef FIRRTL_AFTER_INITIAL
+`FIRRTL_AFTER_INITIAL
+`endif
+`endif // SYNTHESIS
+endmodule

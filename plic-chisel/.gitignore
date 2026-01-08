@@ -1,0 +1,25 @@
+# Scala/SBT
+target/
+project/target/
+project/project/
+
+# Generated files
+generated/*.v
+generated/*.fir
+generated/*.anno.json
+
+# Test outputs
+test_run_dir/
+
+# IDE
+.idea/
+.bsp/
+.metals/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
