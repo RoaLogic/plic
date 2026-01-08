@@ -20,6 +20,14 @@ jobs:
         distribution: temurin
         java-version: '11'
 
+    - name: Set up sbt (setup-scala action)
+      uses: olafur/setup-scala@v11
+      with:
+        sbt-version: '1.9.0'
+
+    - name: Verify sbt
+      run: sbt --version
+
     - name: Install Verilator
       run: sudo apt-get update && sudo apt-get install -y verilator
 
